@@ -1,111 +1,174 @@
 # Zainab Aljarrash – Personal Portfolio
 
-A responsive personal portfolio website created for SWE363 Assignment 3. The website introduces me, presents my projects and interests, provides a contact form and professional contact links, and displays live information from my GitHub profile.
+A responsive personal portfolio web application created for SWE363 Assignment 4. It introduces me as a software engineering student and graphic designer, presents my projects and design work, shows live information from my GitHub profile, and provides ways to contact me.
 
-This version builds on my previous portfolio by adding GitHub API integration, repository search and sorting, improved error handling, and performance enhancements.
+This is the final version of a portfolio I built across four assignments. Assignment 4 brings everything together into a polished, deployed application and adds a filterable design gallery that shows my graphic design work.
+
+**Live website:** <https://zainabaljarrash.github.io/202347030-ZainabAljarrash-assignment4/>
 
 ## Features
 
+### Portfolio content
+
+- About Me, Projects, Design Work, GitHub Activity, Skills and Interests, and Contact sections.
 - Responsive layout for desktop, tablet, and mobile devices.
-- Live project search that filters projects while the user types.
-- Project count and a clear message when no projects match.
-- Contact form validation with error and confirmation messages.
-- Light and dark themes.
-- Theme preference saved using `localStorage`.
-- Greeting based on the current time.
-- Smooth animations, transitions, and hover effects.
-- Automatic copyright year.
-- University email and LinkedIn links.
-- Live GitHub profile information retrieved using the GitHub API.
-- Dynamic display of public GitHub repositories.
-- Repository search by name or description.
-- Repository sorting by recently updated, name, or creation date.
-- User-friendly loading and error messages for GitHub data.
-- Retry option if GitHub information cannot be loaded.
-- Lazy loading for project images to improve page-loading performance.
 
-## Dynamic Functionality
+### Design gallery (new in Assignment 4)
 
-The project search reads the text entered by the user and compares it with the content of each project card. Matching projects remain visible, while other projects are hidden. The result count also updates automatically.
+- Five of my graphic designs created in Canva for the KFUPM Yearbook Committee and the Riwaq event.
+- Filter buttons to show all designs, only Yearbook Committee designs, or only Riwaq designs.
+- A live message showing how many designs are displayed.
+- A lightbox that opens each design in full size with its title, caption, tool, and term.
+- The lightbox can be closed with the close button, the Esc key, or a click outside it, and it can be used with the keyboard.
 
-The contact form checks that the name and message are not empty and that the email has a valid format. It displays helpful messages when the input is invalid and a confirmation when the form is completed correctly.
+### Interactive features
 
-The GitHub section uses the GitHub API to retrieve my public profile and repository information. Visitors can search repositories by name or description and sort the results by the most recently updated, alphabetically by name, or by creation date. Filtering and sorting work together so that the selected sorting option is applied to the current search results.
+- Live project search with a result count and a message when nothing matches.
+- Live GitHub profile and public repositories loaded from the GitHub REST API.
+- Repository search by name or description, with sorting by recently updated, name, or creation date.
+- Loading, error, and retry states for the GitHub section.
+- Contact form validation with clear error and confirmation messages.
+- Light and dark themes, with the selected theme saved in `localStorage`.
+- A greeting based on the time of day and an automatic copyright year.
 
-The website also handles GitHub API loading and failure states. If the information cannot be retrieved, a user-friendly error message and retry option are displayed.
+## What Changed in Assignment 4
+
+- Added the Design Work gallery with filters and a lightbox.
+- Fixed a bug where repositories first appeared in alphabetical order even though "Recently updated" was selected.
+- Made the GitHub section display API text safely as plain text.
+- Moved all JavaScript into one organized `DOMContentLoaded` block.
+- Compressed the Networking Assistant project image from about 376 KB to about 178 KB.
+- Added a favicon, which also removed a `favicon.ico` 404 error from the browser console.
+- Deployed the website publicly using GitHub Pages.
 
 ## Technologies Used
 
-- HTML5 for page structure.
-- CSS3 for styling, responsive design, themes, and animation.
-- JavaScript for search, validation, API integration, sorting, dynamic text, and theme storage.
-- GitHub REST API for retrieving live profile and repository information.
-- Git and GitHub for version control.
-- Chrome Lighthouse for performance and quality testing.
+- **HTML5** for the page structure, including the `<dialog>` element for the lightbox.
+- **CSS3** for styling, CSS variables for themes, Grid and Flexbox for layout, media queries for responsive design, and animations.
+- **JavaScript** for filtering, searching, sorting, validation, the lightbox, theme storage, and API requests.
+- **GitHub REST API** for live profile and repository information.
+- **GitHub Pages** for public deployment.
+- **Git and GitHub** for version control.
+- **Chrome Lighthouse and browser developer tools** for testing.
 
 ## Project Structure
 
 ```text
-202347030-ZainabAljarrash-assignment3/
+202347030-ZainabAljarrash-assignment4/
 ├── assets/
 │   └── images/
+│       ├── designs/                  # Five design images shown in the gallery
+│       ├── favicon.png               # Browser tab and home-screen icon (PNG)
+│       ├── favicon.svg               # Browser tab icon (SVG)
 │       ├── networking-assistant.jpg  # Image for the Networking Assistant project
 │       └── seraj-project.jpg         # Image for the Seraj project
 ├── css/
-│   └── styles.css                    # Layout, themes, responsive design, and animations
+│   └── styles.css                    # Layout, themes, gallery, lightbox, and responsive design
 ├── docs/
-│   ├── ai-usage-report.md            # Explanation of how AI assisted the project
-│   └── technical-documentation.md    # Details about the technical implementation
+│   ├── ai-usage-report.md            # How AI was used in this assignment
+│   └── technical-documentation.md    # How the website works and how it was tested
 ├── js/
-│   └── script.js                     # Search, validation, GitHub API, sorting, theme, greeting, and year functions
-├── .gitignore                        # Files and folders Git should ignore
-├── index.html                        # Main structure and content of the portfolio
-└── README.md                         # Project description, features, and setup instructions
+│   └── script.js                     # All interactive features and the GitHub API integration
+├── presentation/
+│   ├── slides.pdf                    # Presentation slides
+│   └── demo-video.mp4                # Recorded video presentation
+├── .gitignore                        # Files Git should ignore, including AI evidence
+├── index.html                        # Main page structure and content
+└── README.md                         # Project overview and user guide
 ```
 
-## How to Run
+## How to Access the Website
 
-1. Download or clone this repository.
+### Option 1: Visit the live website
+
+Open the website directly in any modern browser. No download or setup is needed:
+
+<https://zainabaljarrash.github.io/202347030-ZainabAljarrash-assignment4/>
+
+### Option 2: Run it locally
+
+The website is made only of HTML, CSS, and JavaScript, so it does not need any installation, package manager, or backend.
+
+**Requirements**
+
+- A modern web browser such as Chrome, Edge, Firefox, or Safari.
+- An internet connection for the live GitHub section.
+- Optional: Visual Studio Code with the Live Server extension.
+
+**Steps**
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ZainabAlJarrash/202347030-ZainabAljarrash-assignment4.git
+   ```
+
+   You can also select **Code → Download ZIP** on GitHub and extract the folder.
+
 2. Open the project folder in Visual Studio Code.
-3. Open `index.html` using the Live Server extension.
-4. Make sure an internet connection is available to load the live GitHub information.
+3. Right-click `index.html` and select **Open with Live Server**.
+4. The website opens in your browser and reloads automatically when you save changes.
 
-No installation, package manager, or backend is required.
+If you do not use Live Server, you can open `index.html` directly in a browser.
 
-## How to Use
+## Deployment
 
-- Use the navigation links to move between sections.
-- Type in the project search box to filter the project cards.
-- Use the theme button to switch between light and dark modes. The selected theme is remembered when the page is revisited.
-- Search the GitHub repositories by name or description.
-- Use the repository sorting menu to arrange repositories by recent update, name, or creation date.
-- Select **View Repository** to open a repository on GitHub.
-- Complete the contact form to test its validation and feedback.
+The website is deployed with GitHub Pages from the `main` branch:
 
-Note: The contact form is a demonstration and does not send data to a server. The GitHub section requires an internet connection because its information is retrieved from the GitHub API.
+1. In the repository, open **Settings → Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Select the `main` branch and the `/ (root)` folder, then select **Save**.
 
-## Performance
+Every push to `main` updates the live website automatically after GitHub finishes the deployment.
 
-The website was reviewed and tested for loading performance and efficiency. Project images use lazy loading so that images lower on the page do not need to load immediately when the website opens.
+## How to Use the Website
 
-The image file sizes and dimensions were reviewed to determine whether additional resizing or compression was necessary. The JavaScript also reuses the GitHub repository data after it is retrieved instead of making a new API request whenever the visitor searches or changes the sorting option.
+- **Navigate:** Select a link in the top menu to jump to a section.
+- **Search projects:** Type in the **Search my projects** box. The cards update as you type, and a message shows how many projects match.
+- **Browse designs:** Select **All**, **Yearbook Committee**, or **Riwaq** to filter the gallery.
+- **View a design in full size:** Select a design image, or press **Tab** to reach it and then **Enter**. Close the preview with the **×** button, the **Esc** key, or a click outside the preview.
+- **Explore GitHub repositories:** Search by repository name or description, and use the sorting menu to change the order. Select **View Repository** to open a repository on GitHub.
+- **If GitHub does not load:** A message explains the problem. Select **Try again** to request the information again.
+- **Change the theme:** Select **Dark mode** or **Light mode** in the top-right corner. The website remembers your choice.
+- **Try the contact form:** Fill in your name, email, and message, then select **Send message**. The form shows a message for any field that needs correcting.
 
-The final website was tested with Chrome Lighthouse. The results were:
+**Note:** The contact form is a demonstration of validation and feedback. It does not send messages, because the website has no backend.
 
-- Performance: **99**
-- Accessibility: **100**
-- Best Practices: **96**
-- SEO: **100**
+## Performance and Testing
+
+- Images are compressed and lazy-loaded, so images lower on the page load only when they are needed.
+- GitHub data is requested once and then searched and sorted in the browser without extra requests.
+- The first visit downloads about 285 KB, and the complete page, including all gallery images, is about 650 KB, not counting the live GitHub data.
+- The live website was tested in Chrome and Edge on desktop, and in Safari on an iPhone 14. All features worked in every browser.
+
+Final Chrome Lighthouse results for the live website:
+
+| Category | Desktop | Mobile |
+| -------- | ------- | ------ |
+| Performance | 100 | 98 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+The mobile Performance score is slightly lower because Lighthouse simulates a mid-range phone on a slow 4G connection.
+
+Full testing details are in the [technical documentation](docs/technical-documentation.md#testing).
 
 ## AI Use
 
-I used ChatGPT as a supporting tool during Assignment 3 for code development, debugging, and review. It assisted me with implementing and refining the GitHub API integration, including retrieving profile and repository data, handling API errors, and developing the repository search and sorting functionality. I also used it to review UI/UX decisions, performance improvements, and documentation requirements.
+I used **Claude (Opus 5.5)** as my main AI assistant in this assignment. It helped me audit my Assignment 3 code against the Assignment 4 rubric, fix the repository sorting bug, make the GitHub code safer and better organized, compress images, build the design gallery and lightbox, add the favicon, plan the deployment, and draft this documentation. It also tested changes in a headless browser before I applied them and checked the live website from a signed-out browser.
 
-I reviewed and modified the suggested solutions to fit the structure and design of my existing portfolio. I tested the implemented functionality in the browser and used Chrome Lighthouse to evaluate the final website's performance, accessibility, best practices, and SEO.
-
-More details are available in [`docs/ai-usage-report.md`](docs/ai-usage-report.md).
+I reviewed every suggestion, applied the changes myself, tested them in my own browser, and corrected problems I found during review. Full details, the Usage Log, and my declaration are in [`docs/ai-usage-report.md`](docs/ai-usage-report.md).
 
 ## Documentation
 
-- [AI Usage Report](docs/ai-usage-report.md)
 - [Technical Documentation](docs/technical-documentation.md)
+- [AI Usage Report](docs/ai-usage-report.md)
+
+## Author
+
+**Zainab Aljarrash** – Software Engineering student, KFUPM
+
+- University email: <s202347030@kfupm.edu.sa>
+- LinkedIn: <https://www.linkedin.com/in/zainab-aljarrash/>
+- GitHub: <https://github.com/ZainabAlJarrash>
