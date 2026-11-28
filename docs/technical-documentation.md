@@ -2,189 +2,135 @@
 
 ## Project Overview
 
-This project is a responsive and interactive personal portfolio created using HTML, CSS, and JavaScript. It introduces me, presents my projects and interests, provides my contact information, and displays live information from my GitHub profile.
+This project is a responsive personal portfolio web application built with HTML, CSS, and JavaScript. It presents my software projects and graphic design work, shows live data from my GitHub profile, and provides my contact information.
 
-Assignment 3 builds on the previous portfolio by adding external API integration, repository filtering and sorting, API error handling, and performance improvements. The existing project search, form validation, saved theme preferences, responsive design, and accessibility features are also maintained.
+Assignment 4 is the final version. It keeps the features from Assignments 1–3, fixes issues found during a review against the Assignment 4 rubric, adds a filterable design gallery, improves performance, and deploys the website publicly.
+
+**Live website:** <https://zainabaljarrash.github.io/202347030-ZainabAljarrash-assignment4/>
+
+## Architecture
+
+The website is a static front-end application with no backend or database.
+
+| Part | Responsibility |
+| ---- | -------------- |
+| `index.html` | Page structure and content |
+| `css/styles.css` | Visual design, themes, and responsive layouts |
+| `js/script.js` | All interactive behavior and API requests |
+| `assets/images/` | Project images, design images, and the favicon |
+| GitHub REST API | Live profile and repository data |
+| GitHub Pages | Hosts the public website |
+
+When a visitor opens the website, GitHub Pages sends the files to the browser. The script sets up every feature inside one `DOMContentLoaded` listener, requests data from the GitHub API with `fetch()`, and then handles all searching, filtering, sorting, and theme changes in the browser.
 
 ## Technologies Used
 
-- HTML5 for the website structure and content.
-- CSS3 for styling, responsive layouts, themes, and animations.
-- JavaScript for dynamic behavior, validation, API requests, filtering, and sorting.
-- GitHub REST API for retrieving live profile and repository information.
-- `localStorage` for saving the selected theme.
-- Chrome Lighthouse for performance and quality testing.
-- Git and GitHub for version control.
-- Live Server for local testing.
+- **HTML5**, including the `<dialog>` element for the lightbox.
+- **CSS3** with variables, Grid, Flexbox, media queries, and animations.
+- **JavaScript** with `fetch()`, `async`/`await`, array methods, and `localStorage`.
+- **GitHub REST API** for live data.
+- **GitHub Pages** for deployment.
+- **Git and GitHub** for version control.
+- **Chrome Lighthouse and developer tools** for testing.
 
 ## HTML Structure
 
-The page uses semantic sections for navigation, the hero area, About Me, projects, GitHub activity, interests, contact information, and the footer.
+The page uses semantic elements: a `header` with the main `nav`, a `main` element with one `section` per topic, and a `footer`. The sections are Hero, About Me, My Projects, Design Work, My GitHub Activity, Skills and Interests, and Contact Me.
 
-The Projects section includes a search field, project cards, a search-status message, and an empty-state message.
+The **Design Work** section contains:
 
-The GitHub Activity section includes an area for profile information, a repository search field, sorting options, loading and error status messages, a retry button, and a grid for dynamically generated repository cards.
+- Three filter buttons with `data-filter` values of `all`, `yearbook`, and `riwaq`.
+- A status message that reports how many designs are shown.
+- Five `figure` cards, each with a `data-category` value, a button containing the image, and a caption.
+- One `dialog` element that is reused as the lightbox for every design.
 
-The Contact section includes university email and LinkedIn links. It also contains a demonstration form with name, email, and message fields.
+Design images include `width`, `height`, and `loading="lazy"`. The `head` links to SVG and PNG favicons and an Apple touch icon.
 
 ## CSS Design
 
-CSS variables control the main colors, backgrounds, borders, and shadows. The variables change when the `dark-theme` class is active.
-
-CSS Grid is used for the project, GitHub repository, and interest cards, while Flexbox is used for navigation and alignment.
-
-The GitHub profile, repository controls, and repository cards use the same design variables as the rest of the website so that the new section remains consistent with the existing portfolio design.
-
-Media queries adapt the layout for tablets and mobile devices. Transitions and hover effects provide visual feedback. Project cards also use a short reveal animation when they appear after filtering.
-
-Alternating section backgrounds are used to visually separate adjacent areas of the portfolio.
-
-The `prefers-reduced-motion` media query disables animations for visitors who request reduced motion.
+- **Themes:** CSS variables define the colors. The `dark-theme` class on the `body` changes the variables, so every component supports both themes.
+- **Layout:** Cards use CSS Grid, and the navigation, filters, and lightbox header use Flexbox. The gallery has three columns on desktop, two on tablets, and one on phones.
+- **Sections:** Neighboring sections alternate between two background colors.
+- **Gallery cards:** Thumbnails use `aspect-ratio: 4 / 5` and `object-fit: cover` so all cards are the same size. The `align-top` class shows the top of designs whose title is at the top.
+- **Filters:** The selected filter is styled with `[aria-pressed="true"]`, so its look always matches its accessible state.
+- **Lightbox:** The dialog is centered with `margin: auto`, because the global `* { margin: 0; }` reset would otherwise place it in the top-left corner. The `::backdrop` darkens the page, and `html:has(.lightbox[open])` stops the page from scrolling behind it.
+- **Reduced motion:** Animations are turned off for visitors who request reduced motion.
 
 ## JavaScript Features
 
-### Project Search
+Every feature is set up inside one `DOMContentLoaded` listener, and each one first checks that its elements exist.
 
-An `input` event listener detects what the user types in the project-search field. JavaScript converts the search text and project content to lowercase before comparing them.
-
-Matching project cards remain visible, while cards that do not match are hidden. JavaScript also updates the number of visible projects. If there are no matches, a friendly empty-state message appears.
-
-### Contact-Form Validation
-
-A `submit` event listener prevents the demonstration form from refreshing the page.
-
-JavaScript checks that:
-
-- The name is not empty.
-- The email follows a valid email format.
-- The message is not empty.
-
-Invalid fields receive an error message and an `aria-invalid` attribute. Focus moves to the first invalid field. When all entries are valid, the form displays a confirmation message and clears the fields.
-
-### Dark Mode
-
-The theme button adds or removes the `dark-theme` class. The selected theme is stored in `localStorage`, allowing the website to restore the visitor’s preference after the page is refreshed.
-
-### Time-Based Greeting
-
-JavaScript uses the current hour to display a morning, afternoon, or evening greeting.
-
-### Automatic Year
-
-JavaScript gets the current year and displays it automatically in the footer.
-
-### GitHub API Integration
-
-The GitHub section retrieves live information from the GitHub REST API using JavaScript's `fetch()` function.
-
-The `loadGitHubData()` function first requests my public GitHub profile. After receiving a successful response, the JSON data is used to display my profile image, username, number of public repositories, and a link to my GitHub profile.
-
-A second request retrieves my public repositories. The repository data is stored in a JavaScript array so it can be searched and sorted locally without making another API request whenever the visitor changes the controls.
-
-The code uses `async` and `await` to handle the API requests in a readable sequence. The response is checked before its JSON data is processed.
-
-### Repository Display
-
-The `displayRepositories()` function receives a repository list and creates a card for each repository.
-
-Each card displays useful information such as the repository name, description, programming language, last updated date, and a link to the repository.
-
-Some GitHub fields may be empty. Fallback text is used when information such as a repository description or programming language is unavailable.
-
-If filtering produces no matching repositories, the website displays a clear no-results message instead of leaving the section empty.
-
-### Repository Search and Sorting
-
-The `updateRepositories()` function combines repository filtering and sorting.
-
-First, the visitor's search text is converted to lowercase and compared with each repository's name and description. Only matching repositories are retained.
-
-The filtered repositories are then copied and sorted according to the selected option:
-
-- Recently updated.
-- Name from A to Z.
-- Newest created.
-
-Combining both operations in one function means that searching and sorting work together. For example, a visitor can search for a repository and then change the sorting option without losing the current search.
-
-The repository data is processed locally after the initial API request, avoiding unnecessary repeated requests to GitHub.
-
-### API Error Handling
-
-The GitHub API requests use `try`, `catch`, and `finally` to handle different outcomes.
-
-While information is loading, the repository controls are disabled and the repository grid reports a busy state.
-
-If an API request fails, the website displays a user-friendly error message and makes the **Try again** button available. Selecting this button runs the GitHub loading function again.
-
-When the request succeeds, the search and sorting controls are enabled and the number of loaded public repositories is displayed.
-
-## State Management
-
-The website uses `localStorage` to remember the visitor's selected theme.
-
-When the visitor changes between light and dark mode, JavaScript stores either `light` or `dark` under the `portfolio-theme` key. When the website is opened again, JavaScript reads the saved value and restores the appropriate theme.
-
-This allows the interface to remain consistent across page refreshes instead of resetting the visitor's preference each time.
-
+- **Greeting and year:** The current hour selects a morning, afternoon, or evening greeting, and the footer shows the current year.
+- **Contact form:** The form checks for a name, a valid email, and a message. Invalid fields get an error message and `aria-invalid`, and focus moves to the first invalid field. Valid input shows a confirmation and clears the form.
+- **Project search:** Cards that do not contain the search text are hidden, and the result count updates as the visitor types.
+- **Gallery filters:** `filterDesigns()` reads the selected button's `data-filter` value, hides cards from other categories, updates the status message, and sets `aria-pressed` on the selected button only.
+- **Lightbox:** `openLightbox()` copies the selected card's image, title, and caption into the dialog and opens it with `showModal()`. It closes with the close button, the Esc key, or a click outside it. The outside-click check also confirms that the click target is the dialog itself, so keyboard-activated buttons do not close it by mistake. When it closes, focus returns to the opened design.
+- **GitHub data:** `loadGitHubData()` uses `async` and `await` to request the profile and up to 100 repositories, checking `response.ok` before using each response. The repositories are stored in an array, so searching and sorting do not send new requests.
+- **Safe display:** `escapeHTML()` converts characters such as `<` and `>` before API text is added to the page, so repository names and descriptions are always shown as plain text.
+- **Search and sorting:** `updateRepositories()` filters by name and description, then sorts by update date, name, or creation date. The first display now calls this function, which fixed a bug where repositories appeared in alphabetical order even though "Recently updated" was selected.
+- **Error handling:** `try`, `catch`, and `finally` disable the controls while loading, show an error message and a **Try again** button if a request fails, and enable the controls when the data loads.
+- **Theme:** The selected theme is saved in `localStorage` under `portfolio-theme` and restored when the page opens.
 
 ## Accessibility
 
-- Form fields have connected labels.
-- Contact form fields include appropriate autocomplete information.
-- Error and status messages use `aria-live`.
-- Invalid fields use `aria-invalid`.
-- Keyboard focus styles are visible.
-- The theme button reports whether dark mode is active.
-- The GitHub repository grid reports when API information is loading.
-- Reduced-motion preferences are respected.
+- Form fields have labels, `autocomplete` values, and linked error messages.
+- Status and error messages use `aria-live`.
+- Gallery filters use `role="group"` and `aria-pressed`.
+- Each design opens from a real button with a descriptive `aria-label`.
+- The lightbox keeps focus inside, closes with Esc, and returns focus to the opened design.
+- All images have alternative text, focus outlines are visible, and reduced motion is respected.
 
-## Performance Optimization
+## Performance
 
-The website was reviewed for unnecessary loading and repeated processing.
+- **Image compression:** The Networking Assistant image was resized from 1280 × 1280 to 1000 × 1000 pixels, reducing it from about 376 KB to about 178 KB with no visible loss of quality.
+- **Gallery images:** The five design images are between 43 KB and 103 KB each.
+- **Lazy loading:** Images load only when the visitor scrolls near them.
+- **Page weight:** The first visit downloads about 285 KB in 6 requests. The whole page, including all gallery images, is about 650 KB in 11 requests, not counting the live GitHub data.
+- **Fewer requests:** GitHub data is requested once and reused for searching and sorting.
 
-Project images use the `loading="lazy"` attribute so images lower on the page do not need to load immediately when the website first opens.
+## Deployment
 
-The dimensions and file sizes of the project images were also reviewed. They were already suitable for the website, so additional compression or resizing was not necessary.
+The website is deployed with GitHub Pages from the `main` branch and the repository root. Every push to `main` updates the live website automatically.
 
-GitHub repository information is requested once and stored in a JavaScript array. Searching and sorting then operate on the stored data instead of sending a new API request after every user interaction.
-
-The website was tested using Chrome Lighthouse. The final results were:
-
-- Performance: **99**
-- Accessibility: **100**
-- Best Practices: **96**
-- SEO: **100**
+On a GitHub Pages project site, the browser's automatic `favicon.ico` request goes to the root of the `github.io` domain instead of the project folder, which caused a 404 console error. Linking the favicon files directly in the HTML fixed it.
 
 ## Testing
 
-I tested the website using Live Server, browser developer tools, and Chrome Lighthouse.
+### Automated checks
 
-I checked:
+Before I applied each change, Claude tested it in a headless Chrome browser using simulated GitHub data. The checks covered sorting, search, safe display of API text, loading errors and retry, the gallery filters and lightbox, keyboard focus, responsive layouts, and console errors. Claude also confirmed that the live website loads publicly in a browser that was not signed in.
 
-- Navigation links.
-- Project search with matching and nonmatching words.
-- Project count and empty-state feedback.
-- Empty, invalid, and valid contact-form submissions.
-- Light and dark themes.
-- Saved theme preference after refreshing.
-- GitHub profile loading.
-- GitHub repository loading.
-- Repository searches with matching and nonmatching terms.
-- Repository sorting by update date, name, and creation date.
-- Combined repository searching and sorting.
-- GitHub loading and status messages.
-- API error handling and retry behavior.
-- Desktop, tablet, and mobile layouts.
-- Images, university email, LinkedIn, GitHub profile, and repository links.
-- Lazy-loaded project images.
-- Browser console for JavaScript errors.
-- Website performance and accessibility using Chrome Lighthouse.
+### Manual testing
 
-## Limitations
+I tested every feature on the live website:
 
-The contact form demonstrates validation and feedback but does not send or store messages because the project does not include a backend or external form service.
+| Browser or device | Result |
+| ----------------- | ------ |
+| Chrome (desktop) | All features worked |
+| Edge (desktop) | All features worked |
+| Safari on iPhone 14 | All features worked |
 
-The GitHub section depends on the availability of the GitHub API and an internet connection. If the API is unavailable or a request fails, live GitHub information cannot be displayed until a successful request is made.
+### Lighthouse results
 
-The portfolio uses GitHub's public API without authentication, so requests are also subject to GitHub's public API rate limits.
+| Category | Desktop | Mobile |
+| -------- | ------- | ------ |
+| Performance | 100 | 98 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+
+The mobile Performance score is slightly lower because Lighthouse simulates a mid-range phone on a slow 4G connection. In Assignment 3, the scores were 99, 100, 96, and 100.
+
+## Known Limitations
+
+- The contact form does not send messages, because the website has no backend.
+- The GitHub API allows about 60 unauthenticated requests per hour from each IP address. If the limit is reached, the error message appears until it resets.
+- Up to 100 repositories are loaded.
+- Adding a design requires editing `index.html`.
+- The lightbox needs a modern browser that supports `<dialog>`. In older browsers without `:has()` support, the page behind the lightbox may still scroll.
+
+## Future Improvements
+
+- Previous and next buttons in the lightbox.
+- Loading gallery designs from a JSON file.
+- Connecting the contact form to a form service.
