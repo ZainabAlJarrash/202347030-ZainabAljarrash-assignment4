@@ -387,6 +387,220 @@ section {
     font-weight: 700;
 }
 
+/* ---------- Design gallery ---------- */
+
+.design-filters {
+    margin: 0 auto 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.design-filter {
+    padding: 8px 18px;
+    color: var(--primary-color);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.design-filter:hover {
+    border-color: var(--primary-color);
+}
+
+/* The selected filter is filled with the primary color */
+.design-filter[aria-pressed="true"] {
+    color: var(--button-text);
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.design-status {
+    margin-bottom: 28px;
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.design-grid {
+    width: min(100%, var(--content-width));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.design-card {
+    overflow: hidden;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease;
+}
+
+.design-card:not([hidden]) {
+    animation: show-project 0.3s ease;
+}
+
+.design-card:hover {
+    transform: translateY(-6px);
+}
+
+/* The image is a button so it can be opened with a mouse or keyboard */
+.design-open {
+    position: relative;
+    width: 100%;
+    padding: 0;
+    display: block;
+    overflow: hidden;
+    background-color: var(--alternate-background);
+    border: none;
+    cursor: zoom-in;
+}
+
+.design-open img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+/* Shows the top of designs whose title is at the top of the image */
+.design-open .align-top {
+    object-position: top;
+}
+
+.design-open:hover img,
+.design-open:focus-visible img {
+    transform: scale(1.04);
+}
+
+.design-open:focus-visible {
+    outline-offset: -3px;
+}
+
+.design-open-label {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 4px 12px;
+    color: #ffffff;
+    background-color: rgba(23, 21, 29, 0.8);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.design-card-content {
+    padding: 20px 22px 22px;
+}
+
+.design-card h3 {
+    margin-bottom: 6px;
+    font-size: 1.2rem;
+}
+
+.design-caption {
+    margin-bottom: 12px;
+    color: var(--muted-text);
+    font-size: 0.95rem;
+}
+
+.design-meta {
+    color: var(--accent-color);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Lightbox built with the HTML dialog element */
+.lightbox {
+    width: min(92vw, 820px);
+    max-height: 92vh;
+    margin: auto;
+    padding: 20px 22px 22px;
+    color: var(--text-color);
+    background-color: var(--surface-color);
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.lightbox::backdrop {
+    background-color: rgba(10, 8, 16, 0.75);
+}
+
+.lightbox-header {
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.lightbox-header h3 {
+    font-size: 1.3rem;
+}
+
+.lightbox-close {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    color: var(--text-color);
+    background-color: var(--alternate-background);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox-close:hover {
+    border-color: var(--primary-color);
+}
+
+.lightbox-image {
+    width: auto;
+    max-height: 68vh;
+    margin: 0 auto 14px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.lightbox-caption {
+    margin-bottom: 4px;
+    color: var(--muted-text);
+}
+
+/* Stop the page behind the lightbox from scrolling */
+html:has(.lightbox[open]) {
+    overflow: hidden;
+}
+
+@media (max-width: 850px) {
+    .design-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .design-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lightbox {
+        padding: 16px;
+    }
+}
+
 /* ---------- GitHub repositories ---------- */
 
 .github-profile {

@@ -153,6 +153,111 @@ document.addEventListener("DOMContentLoaded", function () {
         filterProjects();
     }
 
+        // Filter the design gallery and show a selected design in a lightbox.
+    const designFilters = document.querySelectorAll(".design-filter");
+    const designCards = document.querySelectorAll(".design-card");
+    const designStatus = document.querySelector("#design-status");
+    const lightbox = document.querySelector("#design-lightbox");
+
+    if (designFilters.length > 0 && designCards.length > 0 &&
+        designStatus && lightbox) {
+        const lightboxTitle = lightbox.querySelector("#lightbox-title");
+        const lightboxImage = lightbox.querySelector(".lightbox-image");
+        const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+        const lightboxMeta = lightbox.querySelector(".lightbox-meta");
+        const lightboxClose = lightbox.querySelector(".lightbox-close");
+
+        // Remembers which design was opened so focus can return to it.
+        let lastOpenedButton = null;
+
+        function filterDesigns(selectedButton) {
+            const category = selectedButton.dataset.filter;
+            let visibleDesigns = 0;
+
+            designCards.forEach(function (card) {
+                const matchesFilter =
+                    category === "all" || card.dataset.category === category;
+
+                card.hidden = !matchesFilter;
+
+                if (matchesFilter) {
+                    visibleDesigns++;
+                }
+            });
+
+            // Only the selected filter button is marked as pressed.
+            designFilters.forEach(function (button) {
+                button.setAttribute(
+                    "aria-pressed",
+                    (button === selectedButton).toString()
+                );
+            });
+
+            if (category === "all") {
+                designStatus.textContent =
+                    `Showing all ${visibleDesigns} designs.`;
+            } else {
+                designStatus.textContent =
+                    `Showing ${visibleDesigns} ${selectedButton.textContent.trim()} designs.`;
+            }
+        }
+
+        // Copies the clicked card's image and text into the lightbox.
+        function openLightbox(card, openButton) {
+            const cardImage = card.querySelector("img");
+
+            lightboxTitle.textContent = card.querySelector("h3").textContent;
+            lightboxImage.src = cardImage.getAttribute("src");
+            lightboxImage.alt = cardImage.alt;
+            lightboxCaption.textContent =
+                card.querySelector(".design-caption").textContent.trim();
+            lightboxMeta.textContent =
+                card.querySelector(".design-meta").textContent;
+
+            lastOpenedButton = openButton;
+            lightbox.showModal();
+        }
+
+        designFilters.forEach(function (button) {
+            button.addEventListener("click", function () {
+                filterDesigns(button);
+            });
+        });
+
+        designCards.forEach(function (card) {
+            const openButton = card.querySelector(".design-open");
+
+            openButton.addEventListener("click", function () {
+                openLightbox(card, openButton);
+            });
+        });
+
+        lightboxClose.addEventListener("click", function () {
+            lightbox.close();
+        });
+
+        // A click on the dark area outside the lightbox closes it.
+        lightbox.addEventListener("click", function (event) {
+            const box = lightbox.getBoundingClientRect();
+            const clickedOutside = event.target === lightbox && (
+                event.clientX < box.left || event.clientX > box.right ||
+                event.clientY < box.top || event.clientY > box.bottom
+            );
+
+            if (clickedOutside) {
+                lightbox.close();
+            }
+        });
+
+        // The Esc key closes the dialog automatically. When it closes in
+        // any way, focus returns to the design that was opened.
+        lightbox.addEventListener("close", function () {
+            if (lastOpenedButton) {
+                lastOpenedButton.focus();
+            }
+        });
+    }
+
     // Switch between light and dark themes.
     const themeToggle = document.querySelector("#theme-toggle");
     const savedTheme = localStorage.getItem("portfolio-theme");
@@ -191,7 +296,7 @@ document.addEventListener("DOMContentLoaded", function () {
             updateThemeButton();
         });
     }
-    
+
     // Load and display live information from my GitHub profile.
     const githubUsername = "ZainabAlJarrash";
 

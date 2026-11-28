@@ -22,10 +22,10 @@
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#designs">Designs</a></li>
                 <li><a href="#github-projects">GitHub</a></li>
                 <li><a href="#interests">Interests</a></li>
                 <li><a href="#contact">Contact</a></li>
-
             </ul>
 
             <button id="theme-toggle" class="theme-toggle" type="button"
@@ -152,8 +152,148 @@
                 </article>
             </div>
         </section>
+    
+                </section>
+
+        <!-- Design gallery section -->
+        <section id="designs" class="section">
+            <div class="section-heading">
+                <p class="section-label">Beyond code</p>
+                <h2>Design Work</h2>
+                <p class="section-description">
+                    Graphic designs I created in Canva during Term 252 for the
+                    KFUPM Yearbook Committee and the Riwaq event. Select a
+                    design to view it in full size.
+                </p>
+            </div>
+
+            <div class="design-filters" role="group" aria-label="Filter designs">
+                <button class="design-filter" type="button" data-filter="all" aria-pressed="true">
+                    All
+                </button>
+                <button class="design-filter" type="button" data-filter="yearbook" aria-pressed="false">
+                    Yearbook Committee
+                </button>
+                <button class="design-filter" type="button" data-filter="riwaq" aria-pressed="false">
+                    Riwaq
+                </button>
+            </div>
+
+            <p id="design-status" class="design-status" aria-live="polite">
+                Showing all 5 designs.
+            </p>
+
+            <div class="design-grid">
+                <figure class="design-card" data-category="yearbook">
+                    <button class="design-open" type="button" aria-label="View full size: Yearbook Packages Page">
+                        <img class="align-top" src="assets/images/designs/yearbook-packages-page.jpg"
+                            alt="Dark teal Arabic information page with the KFUPM and Yearbook Committee logos describing the yearbook's history, audience, and content"
+                            width="611" height="863" loading="lazy">
+                        <span class="design-open-label">View full size</span>
+                    </button>
+
+                    <figcaption class="design-card-content">
+                        <h3>Yearbook Packages Page</h3>
+                        <p class="design-caption">
+                            A page I designed presenting the KFUPM Yearbook
+                            packages, its history, audience, and content.
+                        </p>
+                        <p class="design-meta">Canva · Term 252</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="design-card" data-category="yearbook">
+                    <button class="design-open" type="button" aria-label="View full size: Graduates' Photo Session Banner">
+                        <img src="assets/images/designs/graduates-photo-banner.jpg"
+                            alt="Dark green roll-up banner with Arabic calligraphy standing in a university hallway"
+                            width="576" height="1024" loading="lazy">
+                        <span class="design-open-label">View full size</span>
+                    </button>
+
+                    <figcaption class="design-card-content">
+                        <h3>Graduates' Photo Session Banner</h3>
+                        <p class="design-caption">
+                            A roll-up banner I designed for the graduates'
+                            photography sessions.
+                        </p>
+                        <p class="design-meta">Canva · Term 252</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="design-card" data-category="riwaq">
+                    <button class="design-open" type="button" aria-label="View full size: Riwaq Closing Ceremony Shield">
+                        <img src="assets/images/designs/riwaq-closing-shield.jpg"
+                            alt="Green geometric Riwaq closing ceremony shield on a black base with Arabic text"
+                            width="720" height="1280" loading="lazy">
+                        <span class="design-open-label">View full size</span>
+                    </button>
+
+                    <figcaption class="design-card-content">
+                        <h3>Riwaq Closing Ceremony Shield</h3>
+                        <p class="design-caption">
+                            The shield I designed for the Riwaq closing
+                            ceremony.
+                        </p>
+                        <p class="design-meta">Canva · Term 252</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="design-card" data-category="riwaq">
+                    <button class="design-open" type="button" aria-label="View full size: Riwaq Event Flags">
+                        <img class="align-top" src="assets/images/designs/riwaq-event-flags.jpg"
+                            alt="Two vertical green Riwaq flags with Arabic and English lettering and the dates 2 to 4 April"
+                            width="485" height="902" loading="lazy">
+                        <span class="design-open-label">View full size</span>
+                    </button>
+
+                    <figcaption class="design-card-content">
+                        <h3>Riwaq Event Flags</h3>
+                        <p class="design-caption">
+                            Flag banners I designed for the Riwaq event.
+                        </p>
+                        <p class="design-meta">Canva · Term 252</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="design-card" data-category="yearbook">
+                    <button class="design-open" type="button" aria-label="View full size: Yearbook Booklet">
+                        <img class="align-top" src="assets/images/designs/yearbook-booklet.jpg"
+                            alt="KFUPM Yearbook booklet with a dark teal cover above an inner page showing a photo collage and Arabic welcome text"
+                            width="832" height="1144" loading="lazy">
+                        <span class="design-open-label">View full size</span>
+                    </button>
+
+                    <figcaption class="design-card-content">
+                        <h3>Yearbook Booklet</h3>
+                        <p class="design-caption">
+                            The cover and an inner page I designed for the
+                            KFUPM Yearbook booklet.
+                        </p>
+                        <p class="design-meta">Canva · Term 252</p>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <!-- Lightbox that shows the selected design in full size -->
+            <dialog id="design-lightbox" class="lightbox" aria-labelledby="lightbox-title">
+                <div class="lightbox-header">
+                    <h3 id="lightbox-title">Design preview</h3>
+
+                    <button class="lightbox-close" type="button" aria-label="Close design preview">
+                        &times;
+                    </button>
+                </div>
+
+                <img class="lightbox-image" src="assets/images/designs/yearbook-packages-page.jpg" alt=""
+                    loading="lazy">
+
+                <p class="lightbox-caption"></p>
+                <p class="design-meta lightbox-meta"></p>
+            </dialog>
+        </section>
+
         <!-- GitHub repositories section -->
-        <section id="github-projects" class="section">
+        <section id="github-projects" class="section section-alt">
             <div class="section-heading">
                 <p class="section-label">Live from GitHub</p>
                 <h2>My GitHub Activity</h2>
@@ -200,7 +340,7 @@
             <div id="github-repository-grid" class="github-repository-grid" aria-busy="true"></div>
         </section>
         <!-- Interests section -->
-        <section id="interests" class="section section-alt">
+        <section id="interests" class="section">
             <div class="section-heading">
                 <p class="section-label">What I enjoy</p>
                 <h2>Skills and Interests</h2>
@@ -242,7 +382,7 @@
         </section>
 
         <!-- Contact section -->
-        <section id="contact" class="section">
+        <section id="contact" class="section section-alt">
             <div class="section-heading">
                 <p class="section-label">Let's connect</p>
                 <h2>Contact Me</h2>
