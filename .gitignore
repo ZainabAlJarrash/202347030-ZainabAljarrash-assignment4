@@ -2,3 +2,8 @@
 Thumbs.db
 .vscode/
 node_modules/
+
+# AI evidence goes to Blackboard only, never to this repo
+conversations/
+artifacts/
+*-ai-evidence.zip

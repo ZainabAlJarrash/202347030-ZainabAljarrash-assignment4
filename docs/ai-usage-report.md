@@ -13,6 +13,8 @@ I used one AI tool in this assignment: **Claude (Opus 5.5)**, in a single conver
 - **Testing support:** automated checks in a headless browser with simulated GitHub data, and a check of my live website from a signed-out browser.
 - **Documentation support:** drafting the README
 
+This portfolio builds on my Assignments 1–3, where I used ChatGPT. That earlier use, including code carried over into this assignment, is declared in those assignments' AI usage reports.
+
 ## Benefits and Challenges
 
 ### Benefits
@@ -58,7 +60,7 @@ I used one AI tool in this assignment: **Claude (Opus 5.5)**, in a single conver
 | A01 | Claude (Opus 5.5) | 2026-11-28 | GitHub code update: fixed the first-load sorting bug, added `escapeHTML()`, and moved the code into the `DOMContentLoaded` block. | `js/script.js` | When I applied it, the GitHub code was still outside the `DOMContentLoaded` block, and I fixed this with Claude's help. I tested searching and sorting, and the live website shows repositories in recently updated order. |
 | A02 | Claude (Opus 5.5) | 2026-11-28 | Compressed Networking Assistant image, reduced from about 376 KB to about 178 KB. | `assets/images/networking-assistant.jpg` | The first file I received was WebP, so I asked again for a JPG. I replaced the image and checked that it looked the same on the website. |
 | A03 | Claude (Opus 5.5) | 2026-11-28 | Web-ready versions of five designs taken from my design PDF. | `assets/images/designs/` | I chose the designs, confirmed that I was allowed to share them, and provided the tool and term for the captions. I checked that every image displayed correctly. |
-| A04 | Claude (Opus 5.5) | 2026-11-28 | Design gallery with filters and a lightbox. | `index.html`, `css/styles.css`, `js/script.js` | I added the code, fixed the error that stopped the designs from opening on my own, and tested the filters and lightbox in Chrome, Edge, Firefox, and Safari on an iPhone 14. |
+| A04 | Claude (Opus 5.5) | 2026-11-28 | Design gallery with filters and a lightbox. | `index.html`, `css/styles.css`, `js/script.js` | I added the code, fixed the error that stopped the designs from opening on my own, and tested the filters and lightbox in Chrome, Edge and Safari on an iPhone 14. |
 | A05 | Claude (Opus 5.5) | 2026-11-28 | Favicon files and favicon links that fixed the `favicon.ico` 404 console error. | `assets/images/favicon.svg`, `assets/images/favicon.png`, `index.html` | I added the files and links. The icon loads on the live website, and Lighthouse Best Practices scored 100. |
 | A06 | Claude (Opus 5.5) | 2026-11-28 | Drafts of the README | `README.md`| I reviewed the README section by section, removed Canva from the technologies used, asked for two ways to access the website, changed the favicon wording, and provided my real test results. |
 
